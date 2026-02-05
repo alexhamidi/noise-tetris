@@ -9,8 +9,8 @@ interface UpcomingProps {
 }
 
 const Upcoming: React.FC<UpcomingProps> = ({ nextPieces, bgNoise, boardHeight }) => {
-    // To keep the "pixel definition" (noise grain) identical, we MUST use the same block size as the board.
-    // The sidebar will now have the same number of rows as the board (boardHeight) and a fixed width of 5 blocks.
+    // We use the exact same block size as the board to keep pixel definition identical.
+    // The sidebar height now matches the boardHeight exactly.
 
     return (
         <div
@@ -22,13 +22,13 @@ const Upcoming: React.FC<UpcomingProps> = ({ nextPieces, bgNoise, boardHeight })
         >
             {/* Background Noise - One block for every cell in the shared height */}
             <div
-                className="absolute inset-x-0 bottom-0 grid grid-cols-5"
+                className="absolute inset-0 grid grid-cols-5"
                 style={{
                     gridTemplateRows: `repeat(${boardHeight}, var(--block-size))`,
                     height: `calc(${boardHeight} * var(--block-size))`
                 }}
             >
-                {/* Fill the entire sidebar height with noise */}
+                {/* Fill the entire sidebar height with noise matching the board's grain */}
                 {Array.from({ length: 5 * boardHeight }).map((_, i) => (
                     <div
                         key={i}
@@ -43,8 +43,8 @@ const Upcoming: React.FC<UpcomingProps> = ({ nextPieces, bgNoise, boardHeight })
             <div className="relative z-10 w-full h-full pointer-events-none">
                 {nextPieces.map((piece, index) => {
                     const shape = TETROMINOS[piece.type].shape;
-                    // Position pieces at fixed block offsets from the top
-                    const yBlockOffset = index * 4 + 1;
+                    // Spacing pieces consistently based on blocks
+                    const yBlockOffset = index * 3 + 0.5;
                     const xBlockOffset = 0.5;
 
                     return (

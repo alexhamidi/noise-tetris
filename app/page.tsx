@@ -12,6 +12,19 @@ export default function Home() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isTrophyOpen, setIsTrophyOpen] = useState(false);
 
+  // Load board height from local storage
+  useEffect(() => {
+    const saved = localStorage.getItem('tetris-board-height');
+    if (saved) {
+      setBoardHeight(parseInt(saved, 10));
+    }
+  }, []);
+
+  // Save board height to local storage
+  useEffect(() => {
+    localStorage.setItem('tetris-board-height', boardHeight.toString());
+  }, [boardHeight]);
+
   const {
     grid,
     activePiece,
@@ -25,6 +38,7 @@ export default function Home() {
     dropPlayer,
     playerRotate,
     keyUp,
+    resetGame,
     bgNoise
   } = useTetris(boardHeight);
 
@@ -32,15 +46,15 @@ export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isSettingsOpen && !isTrophyOpen) {
+    if (!isSettingsOpen && !isTrophyOpen && !isGameOver) {
       containerRef.current?.focus();
     }
-  }, [isSettingsOpen, isTrophyOpen]);
+  }, [isSettingsOpen, isTrophyOpen, isGameOver]);
 
   // Ensure focus is kept or listen on window
   useEffect(() => {
     const handleWindowKeyDown = (e: KeyboardEvent) => {
-      if (isSettingsOpen || isTrophyOpen) return;
+      if (isSettingsOpen || isTrophyOpen || isGameOver) return;
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
         e.preventDefault();
       }
@@ -51,7 +65,7 @@ export default function Home() {
     };
 
     const handleWindowKeyUp = (e: KeyboardEvent) => {
-      if (isSettingsOpen || isTrophyOpen) return;
+      if (isSettingsOpen || isTrophyOpen || isGameOver) return;
       keyUp({ keyCode: e.keyCode });
     };
 
@@ -61,7 +75,7 @@ export default function Home() {
       window.removeEventListener('keydown', handleWindowKeyDown);
       window.removeEventListener('keyup', handleWindowKeyUp);
     };
-  }, [movePlayer, dropPlayer, playerRotate, keyUp, isSettingsOpen, isTrophyOpen]);
+  }, [movePlayer, dropPlayer, playerRotate, keyUp, isSettingsOpen, isTrophyOpen, isGameOver]);
 
   return (
     <main
@@ -175,6 +189,35 @@ export default function Home() {
               style={{ fontFamily: '"Comic Sans MS", "Comic Neue", cursive' }}
             >
               Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Game Over Modal */}
+      {isGameOver && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[150] flex items-center justify-center p-4">
+          <div className="bg-white p-12 w-full max-w-md relative shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] text-center animate-in zoom-in-95 duration-300">
+            <h2 className="text-6xl font-black uppercase tracking-tighter mb-2 text-red-600" style={{ fontFamily: '"Comic Sans MS", "Comic Neue", cursive' }}>
+              Oops!
+            </h2>
+            <p className="text-sm uppercase tracking-[0.3em] font-bold text-gray-400 mb-8">
+              Game Over
+            </p>
+
+            <div className="space-y-1 mb-10">
+              <p className="text-xs uppercase tracking-widest font-black text-gray-400">Final Score</p>
+              <div className="text-7xl font-black tabular-nums tracking-tighter text-black" style={{ fontFamily: '"Comic Sans MS", "Comic Neue", cursive' }}>
+                {score.toLocaleString()}
+              </div>
+            </div>
+
+            <button
+              onClick={() => resetGame()}
+              className="w-full py-6 bg-black text-white font-black uppercase tracking-widest hover:bg-red-600 transition-all shadow-[8px_8px_0px_0px_rgba(0,0,0,0.2)] active:translate-x-1 active:translate-y-1 active:shadow-none"
+              style={{ fontFamily: '"Comic Sans MS", "Comic Neue", cursive' }}
+            >
+              Play Again
             </button>
           </div>
         </div>

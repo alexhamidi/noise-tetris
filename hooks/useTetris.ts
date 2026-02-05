@@ -91,7 +91,8 @@ export const useTetris = (boardHeight: number = 20) => {
             // Update Background Noise for the new height
             setBgNoise(Array.from({ length: boardHeight * GRID_WIDTH }, () => generateNoiseSegment()));
 
-            const initialNext = [getNextPiece(), getNextPiece(), getNextPiece()];
+            const numUpcoming = Math.floor(boardHeight / 3);
+            const initialNext = Array.from({ length: numUpcoming }, () => getNextPiece());
             setNextPieces(initialNext);
             const first = getNextPiece();
             setActivePiece({
@@ -271,6 +272,25 @@ export const useTetris = (boardHeight: number = 20) => {
         return () => clearInterval(id);
     }, [dropTime]);
 
+    const resetGame = useCallback(() => {
+        setBgNoise(Array.from({ length: boardHeight * GRID_WIDTH }, () => generateNoiseSegment()));
+        const numUpcoming = Math.floor(boardHeight / 3);
+        const initialNext = Array.from({ length: numUpcoming }, () => getNextPiece());
+        setNextPieces(initialNext);
+        const first = getNextPiece();
+        setActivePiece({
+            pos: { x: GRID_WIDTH / 2 - 2, y: 0 },
+            tetromino: TETROMINOS[first.type],
+            type: first.type,
+            pieceId: first.id,
+            piecePixels: first.pixels
+        });
+        setGrid(createGrid(GRID_WIDTH, boardHeight));
+        setIsGameOver(false);
+        setDropTime(1000);
+        setScore(0);
+    }, [getNextPiece, boardHeight]);
+
     return {
         grid,
         activePiece,
@@ -285,6 +305,7 @@ export const useTetris = (boardHeight: number = 20) => {
         playerRotate,
         keyUp,
         setDropTime,
+        resetGame,
         bgNoise
     };
 };
