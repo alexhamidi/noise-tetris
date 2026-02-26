@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Noise Tetris
+
+A modern Tetris game with visual noise effects and customizable board heights. Built with Next.js, React, and TypeScript.
+
+## Features
+
+- **Classic Tetris gameplay** with smooth controls
+- **Visual noise effects** on blocks for unique aesthetics  
+- **Customizable board height** (adjustable from settings)
+- **Score tracking** with level progression
+- **Next piece preview** 
+- **Responsive design** for desktop and mobile
+- **Local storage** for settings persistence
+
+## Controls
+
+- **Arrow Keys**: Move left/right, rotate, soft drop
+- **Space**: Hard drop
+- **Settings**: Adjust board height (5-20 rows)
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Open [http://localhost:3000](http://localhost:3000)** to play
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js 16** with App Router
+- **React 19** with TypeScript
+- **Tailwind CSS** for styling
+- **Lucide React** for icons
+- **Custom hooks** for game logic
 
-## Learn More
+## Game Logic
 
-To learn more about Next.js, take a look at the following resources:
+The game implements standard Tetris mechanics:
+- 7 different tetromino pieces (I, O, T, S, Z, J, L)
+- Line clearing with score multipliers
+- Increasing speed with level progression
+- Collision detection and boundary checking
+- Game over detection
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with modern React patterns using custom hooks for clean separation of game logic and UI components.
